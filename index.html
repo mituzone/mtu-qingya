@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>轻压 · 图片压缩工具</title>
+<style>
+:root{--ink:#172e33;--sub:#617579;--muted:#738588;--edge:#dce6e5;--green:#00846d;--deep:#006955;--pale:#e8f8f2;--error:#bd482f;font:14px/1.55 'Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;color:var(--ink);background:#f4f7f7}
+*{box-sizing:border-box} body,h1,h2,h3,p{margin:0}button,input,select{font:inherit;color:inherit}button,select{cursor:pointer}button{background:none;border:0;display:inline-flex;justify-content:center;align-items:center;gap:7px;white-space:nowrap;padding:0;transition:background .15s,color .15s,box-shadow .15s,transform .15s}button:hover:not(:disabled){color:var(--green)}button:active:not(:disabled){transform:translateY(1px)}button:disabled{cursor:default;color:#9ba9ac}button:focus-visible,select:focus-visible,input:focus-visible,.drop:focus-visible{outline:3px solid #41c3a278;outline-offset:3px}svg{display:block;flex:none}.ic{width:18px;height:18px;stroke:currentColor;stroke-width:1.75;fill:none;stroke-linecap:round;stroke-linejoin:round}.defs{position:absolute;width:0;height:0;overflow:hidden}[hidden]{display:none!important}.wrap{width:min(1100px,92%);margin:auto}.flex{display:flex;align-items:center}.between{justify-content:space-between}.gap{gap:10px}
+header{background:white;border-bottom:1px solid #e0e9e8}header .wrap{height:76px}.brand{gap:10px}.logo{width:38px;height:38px}.brand strong{font-size:23px;letter-spacing:1px;font-weight:750}.brand h1{font-size:16px;font-weight:500;color:#526569;line-height:20px;border-left:1px solid #d5dfdd;padding-left:17px;margin-left:7px}.privacy{gap:7px;color:#476962;font-size:13px}.privacy .ic{color:var(--green)}.help{font-size:14px;color:#42595f;margin-left:26px;border:1px solid var(--edge);height:36px;padding:0 14px;border-radius:9px}.help:hover,.iconbtn:hover{background:#f1f8f6}
+main.wrap{margin:34px auto 44px}.workspace{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(345px,1fr);gap:22px}.card{background:white;border:1px solid var(--edge);border-radius:18px;box-shadow:0 3px 10px #344a4b04,0 1px 2px #22403c03;min-width:0}.upload{padding:15px;display:flex}.drop{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;border:1.6px dashed #89c8b7;border-radius:13px;background:radial-gradient(ellipse 62% 75% at 50% 53%,#f5fcfa 48%,transparent),radial-gradient(circle,#d1eae2 0.85px,transparent 1px) center/18px 18px,#f5fcfa;min-height:366px;padding:24px 10px;cursor:pointer;transition:background-color .2s,border-color .2s;text-align:center}.drop:hover,.drag .drop{border-color:var(--green);background-color:#e5f8f1}.drag .drop{box-shadow:inset 0 0 0 3px #31b69538}.art{width:210px;height:130px;margin:-6px auto 9px;transition:transform .25s}.drop:hover .art{transform:translateY(-3px)}.drop h2{font-size:23px;line-height:1.4;letter-spacing:.4px}.hint{color:var(--sub);margin:8px 0 22px}.primary{background:var(--green);color:white;font-weight:600;border-radius:10px;min-height:40px;padding:0 18px}.primary:not(:disabled):hover{background:var(--deep);color:white}.primary:disabled{background:#e9efef;color:#87989a}.choose{height:46px;min-width:164px;font-size:16px;gap:9px;box-shadow:0 4px 9px #00846d22}.choose .ic{width:21px;height:21px}.keys{font-size:13px;display:flex;align-items:center;gap:6px;color:var(--sub);margin-top:17px}kbd{font:12px/20px 'Segoe UI',sans-serif;padding:0 6px;border-radius:5px;background:white;border:1px solid #d4e2df;box-shadow:0 1px 1px #d4e2df;color:#44645e}
+.settings{padding:24px 26px;display:flex;flex-direction:column;gap:21px}.heading{font-size:18px;line-height:28px;gap:9px;font-weight:650}.heading .ic{color:var(--green);width:21px;height:21px;stroke-width:1.9}.quiet{font-size:13px;color:var(--sub);gap:5px}.quiet .ic{width:16px;height:16px}.label{display:block;font-size:14px;font-weight:600;margin-bottom:9px}.inputbox,.selectbox{display:flex;position:relative;align-items:center;border-radius:9px;background:white;border:1px solid #cfdcda;height:44px}.inputbox:focus-within,.selectbox:focus-within{border-color:var(--green);box-shadow:0 0 0 3px #00846d15}.inputbox input,.inputbox select,.selectbox select{background:none;appearance:none;border:0;outline:none;height:100%;min-width:0;position:relative;z-index:1}.inputbox input{padding:0 14px;width:100%;font-size:17px;font-weight:600}.inputbox select{flex:0 0 83px;width:83px;padding:0 29px 0 17px;color:#435a60;font-weight:500}.inputbox:before{content:'';position:absolute;right:83px;height:22px;width:1px;background:#dce5e5}.selectbox select{width:100%;padding:0 36px 0 13px}.chev{pointer-events:none;position:absolute;right:12px;color:#55696c;width:17px;height:17px}.presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:11px}.presets button{font-size:13px;height:34px;border:1px solid #d9e3e2;color:#42585e;border-radius:8px;font-weight:500}.presets button:hover{background:#f2faf7}.presets [aria-pressed=true],.tabs [aria-pressed=true]{background:var(--pale);color:#007a62;border-color:#22a68a;font-weight:600}.note{font-size:13px;color:#486c65;background:#f0f8f5;border-radius:10px;display:flex;gap:8px;padding:12px 13px;line-height:1.65;margin-top:auto;align-items:flex-start}.note .ic{margin-top:2px;color:#218c77;width:16px;height:16px}.invalid{border-color:var(--error)}#error{font-size:13px;color:var(--error);margin-top:7px}
+.results{margin-top:22px;overflow:hidden}.listhead{padding:19px 26px;gap:10px;flex-wrap:wrap;border-bottom:1px solid #e8eeed}.count{display:inline-flex;align-items:center;justify-content:center;min-width:25px;padding:0 8px;border-radius:7px;background:var(--pale);font-size:13px;line-height:23px;color:var(--green)}.actions{gap:22px}.summary{font-size:13px;color:var(--sub);margin-left:6px}.empty{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--muted);height:151px}.empty svg{width:44px;height:44px}.row{display:flex;align-items:center;gap:16px;margin:0 26px;padding:18px 0}.row+.row{border-top:1px solid #ecf0ef}.thumb{width:58px;height:58px;background:#f3f6f6;border:1px solid var(--edge);border-radius:9px;overflow:hidden;flex:none;position:relative;color:#99acab}.thumb img{width:100%;height:100%;object-fit:contain}.thumb:not(:disabled):hover{border-color:var(--green)}.meta{min-width:0;flex:1}.name{font-weight:600;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}.desc{font-size:13px;color:var(--sub);margin-top:4px;overflow-wrap:anywhere}.badge{font-size:13px;line-height:25px;padding:0 10px;color:var(--green);background:var(--pale);border-radius:7px}.badge.wait{background:#f0f4f5;color:#667a80}.badge.fail{background:#fff2eb;color:var(--error)}.rowactions{gap:9px}.save{height:34px;border:1px solid #d5e5e0;border-radius:8px;padding:0 12px;color:var(--green)}.save:not(:disabled):hover{background:var(--pale)}.iconbtn{height:32px;width:32px;border-radius:7px;color:#738588}.iconbtn .ic,.save .ic{width:17px;height:17px}.busy{display:block;height:3px;background:#edf3f1;overflow:hidden}.busy:before{display:block;content:'';width:35%;height:100%;background:#20b498;animation:run 1.2s infinite ease-in-out}@keyframes run{from{transform:translateX(-100%)}to{transform:translateX(290%)}}
+dialog{border:1px solid #d9e5e1;border-radius:18px;color:var(--ink);width:min(480px,92vw);padding:23px 26px 26px;box-shadow:0 18px 80px #0d373125}dialog::backdrop{background:#132a2e65;backdrop-filter:blur(3px)}dialog h3{font-size:15px;margin:20px 0 5px}dialog p{font-size:14px;line-height:1.8;color:var(--sub)}dialog .primary{width:100%;margin-top:20px}#viewer{width:min(860px,94vw);padding:15px 18px}#viewName{min-width:0;max-width:74%;font-size:15px}.tabs{justify-content:center;gap:6px;margin:12px 0}.tabs button{padding:5px 16px;border-radius:7px;border:1px solid var(--edge)}.picture{height:60vh;overflow:auto;background:#f1f4f4;border-radius:9px;text-align:center}.picture img{width:100%;height:100%;object-fit:contain;cursor:zoom-in;display:block}.picture.zoom img{width:auto;height:auto;max-width:none;margin:auto;cursor:zoom-out}#details{margin-top:12px;text-align:center;font-size:13px}#toast{position:fixed;z-index:8;left:50%;bottom:28px;transform:translateX(-50%);background:#1a3835;color:white;border-radius:10px;padding:12px 22px;width:max-content;max-width:90%;box-shadow:0 6px 27px #15383024}
+@media(max-width:900px){.workspace{gap:16px;grid-template-columns:minmax(0,1fr) 320px}.settings{padding:22px 20px}.wrap{width:94%}.summary{margin:0}.row{gap:10px}.drop h2{font-size:21px}.results{margin-top:16px}}
+@media(max-width:740px){.wrap{width:calc(100% - 28px)}header .wrap{height:62px}.logo{width:32px;height:32px}.brand{gap:7px}.brand strong{font-size:20px}.brand h1{padding-left:10px;margin-left:3px;font-size:14px}.privacy{font-size:0;gap:0}.privacy:after{content:'本地处理';font-size:12px;margin-left:4px}.privacy .ic{width:15px}.help{font-size:0;width:33px;height:33px;margin-left:10px;gap:0}.workspace{display:flex;flex-direction:column;gap:14px}main.wrap{margin-top:16px}.upload{padding:10px}.drop{min-height:245px;padding:16px 6px}.art{width:146px;height:90px;margin-bottom:4px}.drop h2{font-size:19px}.hint{font-size:13px;margin:6px 0 15px}.choose{height:41px;font-size:15px}.keys{display:none}.settings{gap:16px;padding:18px}.heading{font-size:17px}.listhead{padding:15px;gap:8px}.actions{gap:12px}.actions .primary{padding:0 11px;font-size:13px;min-height:36px}.summary{width:100%;order:3}.listtitle{display:contents}.empty{height:106px;font-size:13px;gap:8px}.row{flex-wrap:wrap;margin:0 15px;padding:14px 0}.row .meta{flex-basis:calc(100% - 70px)}.rowactions{margin-left:auto}.desc{font-size:12px}.thumb{width:50px;height:50px}.results{margin-top:14px}.card{border-radius:15px}.note{padding:10px 12px}.presets{gap:6px}}
+@media(max-width:370px){.actions .quiet .ic,.listhead .heading .ic,.privacy{display:none}.actions{gap:8px}.listhead{padding:12px}.presets button{font-size:12px}}
+
+.settings{gap:16px;padding:22px 24px}.settings .label{margin-bottom:7px}.presets{margin-top:10px}.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:4px;border-radius:10px;background:#eff4f3;gap:3px}.modes button{height:32px;font-size:13px;color:#52686a;border-radius:7px}.modes button[aria-pressed=true]{background:white;font-weight:600;color:var(--green);box-shadow:0 1px 4px #153b3520}.modes button[aria-pressed=false]:hover{background:#f8fbfa}.settings .note{padding:10px 12px;min-height:63px}.settings .selectbox{height:40px}.art{width:224px;height:140px;margin-bottom:14px}
+@media(max-width:900px){.settings{padding:20px 18px}.pair{gap:10px}.presets{gap:6px}.presets button{font-size:12.5px}}
+@media(max-width:740px){.art{width:146px;height:90px;margin-bottom:4px}.settings{gap:14px;padding:17px}.presets button{height:33px}.settings .selectbox select{padding-left:10px;font-size:13px}.modes button{font-size:13px}.settings .note{min-height:0}}
+@media(max-width:365px){.pair{gap:7px}.presets{gap:4px}.presets button,.modes button{font-size:12px}.settings{padding:14px}}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="shield" viewBox="0 0 24 24"><path d="M12 2.5c3 2.2 6 3 9 3.5v5c0 5-4 9-9 11-5-2-9-6-9-11V6c3-.5 6-1.3 9-3.5Z"/><path d="m8.5 12 2.5 2.5 4.8-5"/></symbol>
+<symbol id="question" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.1a2.8 2.8 0 1 1 4.5 2.2C12.7 12 12 12.3 12 14m0 3h.01"/></symbol>
+<symbol id="upload" viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M3 14v4a3 3 0 0 0 3 3h12a3 3 0 0 0 3-3v-4"/></symbol>
+<symbol id="tune" viewBox="0 0 24 24"><path d="M3 7h3m5 0h10M3 17h10m5 0h3"/><circle cx="8.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="undo" viewBox="0 0 24 24"><path d="M3 4v6h6M3.6 10A8.5 8.5 0 1 1 5 17"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><path d="M12 16.5v-5M12 7.5h.01"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><rect x="5" y="3" width="16" height="15" rx="3"/><path d="m5 14 4-4 5 5 3-3 4 4M2 8v10a3 3 0 0 0 3 3h11"/><circle cx="15.5" cy="7.5" r="1.3"/></symbol>
+<symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5.5 6l1 14a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1l1-14M10 10v7m4-7v7"/></symbol>
+<symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="eye" viewBox="0 0 24 24"><path d="M2 12c5-10 15-10 20 0-5 10-15 10-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</defs></svg>
+<header><div class="wrap flex between">
+<div class="brand flex"><svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="lg" x2=".85" y2="1"><stop stop-color="#16b18d"/><stop offset="1" stop-color="#007760"/></linearGradient></defs><rect width="40" height="40" rx="12" fill="url(#lg)"/><path d="m8 23 12 6 12-6v4l-12 6-12-6Z" fill="#85ebca"/><path d="m8 18 12 6 12-6v3.6l-12 6-12-6Z" fill="#cefff2"/><path d="M8 15.7 20 7l12 8.7L20 22Z" fill="white"/><path d="m14.5 15.4 4.2-3.5 6.8 4.9-5.5 2.8Z" fill="#19a689"/></svg><strong>轻压</strong><h1>图片压缩工具</h1></div>
+<div class="flex"><span class="privacy flex"><svg class="ic"><use href="#shield"/></svg>本地处理，图片不上传</span><button id="help" class="help" aria-label="使用帮助"><svg class="ic"><use href="#question"/></svg>使用帮助</button></div>
+</div></header>
+<main class="wrap">
+<div class="workspace">
+<section class="card upload"><div class="drop" id="drop">
+<svg class="art" viewBox="0 0 220 138" fill="none" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2=".4" y2="1"><stop stop-color="#90deeb"/><stop offset="1" stop-color="#e4f9ec"/></linearGradient>
+<linearGradient id="far" x2=".8" y2="1"><stop stop-color="#6edbb5"/><stop offset="1" stop-color="#159a8b"/></linearGradient>
+<linearGradient id="near" x2=".6" y2="1"><stop stop-color="#18b68e"/><stop offset="1" stop-color="#007669"/></linearGradient>
+<filter id="shade" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#145b50" flood-opacity=".14"/></filter>
+<clipPath id="crop"><rect x="52" y="30" width="106" height="76" rx="8"/></clipPath>
+</defs>
+<ellipse cx="113" cy="124" rx="77" ry="5" fill="#d4f0e7" opacity=".6"/>
+<g stroke="#58c4a2" stroke-linecap="round" stroke-width="2.6"><path d="M22 51h10m-5-5v10m155-26h12m-6-6v12"/><path d="M37 95h6m-3-3v6" opacity=".68"/></g><circle cx="50" cy="22" r="3.5" fill="#f6c75c"/><circle cx="193" cy="83" r="3" fill="#7cd6c2"/>
+<g transform="rotate(11 120 59)" filter="url(#shade)"><rect x="64" y="17" width="111" height="84" rx="12" fill="#e8fff4" stroke="#a6dfce"/><rect x="70" y="23" width="99" height="72" rx="7" fill="#91d9bc"/><path d="M122 88 169 49v39a7 7 0 0 1-7 7h-40Z" fill="#51b994"/></g>
+<g transform="rotate(-8 105 68)" filter="url(#shade)"><rect x="45" y="23" width="120" height="90" rx="13" fill="white" stroke="#ccebe5"/><g clip-path="url(#crop)"><rect x="52" y="30" width="106" height="76" fill="url(#sky)"/><circle cx="82" cy="52" r="11" fill="#ffcf59"/><path d="M110 52a6 6 0 0 1 7-6 9 9 0 0 1 17 0 6 6 0 0 1 6 6Z" fill="white" opacity=".85"/><path d="m44 97 31-26q6-5 12 0l14 11 25-22q6-5 12 0l28 24v25H44Z" fill="url(#far)"/><path d="M44 87q20-17 50 1t69-10v33H44Z" fill="url(#near)"/><path d="M63 110q25-6 53-23t49-4v28H63Z" fill="#006f65" opacity=".68"/></g></g>
+<g filter="url(#shade)"><circle cx="157" cy="101" r="23" fill="#008970" stroke="white" stroke-width="4"/><path d="M157 111V91m-8 8 8-8 8 8" stroke="white" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
+<h2 id="dropTitle">拖拽图片到这里</h2><p class="hint">支持 JPG、PNG、WebP，添加后自动压缩</p>
+<button id="pick" class="primary choose"><svg class="ic"><use href="#upload"/></svg>选择图片</button>
+<div class="keys">或按 <kbd id="mod">Ctrl</kbd> + <kbd>V</kbd> 粘贴图片</div>
+<input type="file" id="files" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp" multiple hidden>
+</div></section>
+<section class="card settings">
+<div class="flex between"><h2 class="heading flex"><svg class="ic"><use href="#tune"/></svg>压缩设置</h2><button id="reset" class="quiet"><svg class="ic"><use href="#undo"/></svg>重置</button></div>
+<div><label for="size" class="label">每张图片大小上限</label>
+<div class="inputbox"><input id="size" inputmode="decimal" value="1" maxlength="10" autocomplete="off" aria-describedby="error"><select id="unit" aria-label="大小单位"><option>MB</option><option>KB</option></select><svg class="ic chev"><use href="#down"/></svg></div>
+<p id="error" role="alert" hidden>请输入 10 KB 至 100 MB 之间的大小。</p>
+<div class="presets" role="group" aria-label="快捷大小"><button data-limit="20" aria-pressed="false">20 KB</button><button data-limit="50" aria-pressed="false">50 KB</button><button data-limit="100" aria-pressed="false">100 KB</button><button data-limit="200" aria-pressed="false">200 KB</button><button data-limit="300" aria-pressed="false">300 KB</button><button data-limit="500" aria-pressed="false">500 KB</button><button data-limit="800" aria-pressed="false">800 KB</button><button data-limit="1000" aria-pressed="true">1 MB</button><button data-limit="2000" aria-pressed="false">2 MB</button><button data-limit="3000" aria-pressed="false">3 MB</button><button data-limit="5000" aria-pressed="false">5 MB</button><button data-limit="10000" aria-pressed="false">10 MB</button></div></div>
+<div class="pair">
+<div><label for="format" class="label">输出格式</label><div class="selectbox"><select id="format"><option value="auto">自动选择</option><option value="jpeg">JPG</option><option value="webp">WebP</option><option value="png">PNG</option></select><svg class="ic chev"><use href="#down"/></svg></div></div>
+<div><label for="edge" class="label">长边上限</label><div class="selectbox"><select id="edge"><option value="0">不限</option><option value="480">480 px</option><option value="640">640 px</option><option value="800">800 px</option><option value="1024">1024 px</option><option value="1280">1280 px</option><option value="1600">1600 px</option><option value="1920">1920 px</option><option value="2048">2048 px</option><option value="2560">2560 px</option><option value="3840">3840 px</option></select><svg class="ic chev"><use href="#down"/></svg></div></div>
+</div>
+<div id="preference"><span class="label" id="modeTitle">压缩偏好</span><div class="modes" role="group" aria-labelledby="modeTitle">
+<button data-mode="balanced" aria-pressed="true">智能平衡</button><button data-mode="quality" aria-pressed="false">画质优先</button><button data-mode="resolution" aria-pressed="false">尺寸优先</button>
+</div></div>
+<div class="note"><svg class="ic"><use href="#info"/></svg><p id="tip">已达标的图片保留原文件。压缩时优先保留原始分辨率。</p></div>
+</section></div>
+<section class="card results"><div class="listhead flex between"><div class="flex gap listtitle"><h2 class="flex heading"><svg class="ic"><use href="#list"/></svg>图片列表 <span class="count" id="count">0</span></h2><span id="summary" class="summary" role="status" hidden></span></div>
+<div class="flex actions"><button class="quiet" id="clear" disabled><svg class="ic"><use href="#trash"/></svg>清空</button><button class="primary" id="zip" disabled><svg class="ic"><use href="#download"/></svg><span>打包下载</span></button></div></div>
+<div class="busy" id="busy" hidden></div>
+<div class="empty" id="empty"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="4" y="12" width="31" height="27" rx="5" transform="rotate(-9 19 26)" fill="#eaf1f0" stroke="#b5c9c6" stroke-width="1.5"/><rect x="11" y="8" width="32" height="27" rx="5" fill="#f9fcfb" stroke="#a3bbb8" stroke-width="1.7"/><circle cx="21" cy="17" r="3" fill="#bed3cf"/><path d="m12 29 7-5 6 4 8-9 9 9v2q0 4-4 4H16q-4 0-4-5Z" fill="#d5e6e3"/></svg>添加图片后，压缩结果会显示在这里</div>
+<div id="rows"></div></section>
+</main>
+<template id="item"><div class="row"><button class="thumb" aria-label="预览图片" disabled><svg class="ic"><use href="#list"/></svg></button><div class="meta"><div class="name"></div><div class="desc"></div></div><span class="badge wait">等待处理</span><div class="rowactions flex"><button class="iconbtn preview" title="对比预览" aria-label="对比预览" disabled><svg class="ic"><use href="#eye"/></svg></button><button class="save" disabled><svg class="ic"><use href="#download"/></svg>下载</button><button class="iconbtn remove" title="移除图片" aria-label="移除图片"><svg class="ic"><use href="#close"/></svg></button></div></div></template>
+<dialog id="guide"><div class="flex between"><h2 class="heading">使用帮助</h2><button class="iconbtn" aria-label="关闭" data-close><svg class="ic"><use href="#close"/></svg></button></div>
+<h3>1. 添加图片</h3><p>点击选择、拖入多张图片，或直接粘贴截图。适用于静态 JPG、PNG 和 WebP 图片，不支持动图。</p>
+<h3>2. 选择大小和格式</h3><p>默认每张小于 1 MB（1,000,000 字节），不是整包大小。更改设置会从原图重新处理。自动模式处理时，不透明图片优先转为 JPG，透明图片转为 WebP。需要时会等比缩小尺寸。</p>
+<h3>长边上限与压缩偏好</h3><p>长边上限作用于宽和高中较长的一边，按比例缩小，不裁切也不放大。仅当文件大小、长边和输出格式都符合要求时，才保留原文件。</p><p>「智能平衡」兼顾画质和尺寸。「画质优先」较早缩小尺寸以减少压缩痕迹。「尺寸优先」允许降低编码质量，尽量保留更多像素。PNG 通过缩小尺寸控制文件大小，不使用此偏好。</p>
+<h3>3. 预览和保存</h3><p>点击缩略图对比原图和结果，确认文字清晰后单张下载或打包为 ZIP。原文件不会被修改。重新编码可能移除拍摄信息；直接保留的原文件仍含原有信息。</p>
+<h3>隐私与安全</h3><p>全部处理在本机浏览器中完成，断网也能使用。关闭或刷新页面会清空列表，请先保存结果。</p><button class="primary" data-close>知道了</button></dialog>
+<dialog id="viewer"><div class="flex between"><div id="viewName" class="name"></div><button class="iconbtn" data-close aria-label="关闭"><svg class="ic"><use href="#close"/></svg></button></div><div class="tabs flex"><button id="before">原图</button><button id="after">处理结果</button></div><div class="picture"><img id="large" alt="图片预览" title="点击切换实际大小"></div><p id="details"></p></dialog>
+<div id="toast" role="status" hidden></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), items=[], ext={jpeg:'jpg',png:'png',webp:'webp'};
+const qualityFloor={balanced:.56,quality:.82,resolution:.32};
+let preference='balanced';
+function renderSettings(format,edge){
+ const png=format==='png';$('preference').hidden=png;
+ for(const btn of document.querySelectorAll('[data-mode]'))btn.setAttribute('aria-pressed',String(btn.dataset.mode===preference));
+ const hints={balanced:'兼顾画质和尺寸，符合设置的原图不重复压缩。',quality:'优先减少压缩痕迹，必要时先缩小像素尺寸。',resolution:'优先保留像素尺寸，允许降低编码质量。'};
+ const edgeTip=edge?`长边最多 ${edge} px，只缩小不放大。`:'';
+ const formatTip=format==='jpeg'?'透明区域将变为白色。':format==='webp'?'WebP 支持透明背景。':'';
+ $('tip').textContent=edgeTip+(png?'PNG 保留透明背景，超限时会等比缩小图片。':formatTip+hints[preference]);
+}
+let config=null, worker=false, timer=0, packing=false, toastTimer, viewed=null;
+const cancelled=Symbol('cancelled');
+function notify(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').hidden=true,3400)}
+function bytes(n){if(n<1000)return n+' B';if(n<1e6)return +(Math.floor(n/100)/10)+' KB';return +(Math.floor(n/10000)/100)+' MB'}
+function sync(){
+ const ready=items.filter(t=>t.result), failed=items.filter(t=>t.state==='failed').length, active=items.length-ready.length-failed;
+ $('empty').hidden=!!items.length;$('count').textContent=items.length;$('clear').disabled=!items.length||packing;
+ $('zip').disabled=!ready.length||!!active||packing||!config;$('zip').querySelector('span').textContent=packing?'打包中…':(failed&&ready.length?`打包下载 (${ready.length})`:'打包下载');
+ $('busy').hidden=!active||!config;$('summary').hidden=!items.length;
+ const diff=ready.reduce((s,t)=>s+t.file.size-t.result.blob.size,0);
+ $('summary').textContent=!config?'请检查大小上限':active?`处理中 ${ready.length+failed} / ${items.length}`:`已完成 ${ready.length} 张`+(failed?` · ${failed} 张未处理`:'')+(diff>0?` · 节省 ${bytes(diff)}`:'');
+}
+function updateRow(t,state,label,desc){
+ t.state=state;t.badge.className='badge'+(state==='failed'?' fail':state==='ready'?'':' wait');t.badge.textContent=label;
+ t.desc.textContent=desc||bytes(t.file.size);t.save.disabled=t.preview.disabled=t.thumb.disabled=!t.result;
+}
+function configure(instant=false){
+ const raw=$('size').value.trim(),n=Number(raw),limit=Math.round(n*($('unit').value==='MB'?1e6:1e3)),format=$('format').value;
+ const ok=/^(?:\d+\.?\d*|\.\d+)$/.test(raw)&&limit>=10000&&limit<=1e8;
+ $('error').hidden=ok;$('size').setAttribute('aria-invalid',String(!ok));$('size').parentNode.classList.toggle('invalid',!ok);
+ const edge=Number($('edge').value),mode=format==='png'?'balanced':preference;renderSettings(format,edge);
+ for(const b of document.querySelectorAll('[data-limit]'))b.setAttribute('aria-pressed',String(ok&&limit===+b.dataset.limit*1000));
+ if(config&&ok&&limit===config.limit&&format===config.format&&mode===config.mode&&edge===config.edge)return;
+ clearTimeout(timer);timer=0;config=ok?{limit,format,edge,mode}:null;
+ if($('viewer').open)$('viewer').close();
+ for(const t of items){t.result=null;updateRow(t,'queued',ok?'等待处理':'等待设置')}
+ sync();if(ok){if(instant)run();else timer=setTimeout(()=>{timer=0;run()},350)}
+}
+function preset(kb){$('unit').value=kb>=1000?'MB':'KB';$('size').value=kb>=1000?kb/1000:kb;configure(true)}
+for(const b of document.querySelectorAll('[data-limit]'))b.onclick=()=>preset(+b.dataset.limit);
+for(const b of document.querySelectorAll('[data-mode]'))b.onclick=()=>{preference=b.dataset.mode;configure(true)};
+$('reset').onclick=()=>{$('format').value='auto';$('edge').value='0';preference='balanced';preset(1000)};
+$('size').oninput=()=>configure();$('edge').onchange=$('unit').onchange=$('format').onchange=()=>configure(true);
+$('help').onclick=()=>$('guide').showModal();for(const b of document.querySelectorAll('[data-close]'))b.onclick=()=>b.closest('dialog').close();
+if(/Mac/.test(navigator.platform))$('mod').textContent='⌘';
+$('drop').onclick=e=>{if(e.target!==$('files'))$('files').click()};
+$('files').onchange=e=>{addFiles([...e.target.files]);e.target.value=''};
+let enters=0;
+function drag(on){document.body.classList.toggle('drag',on);$('dropTitle').textContent=on?'松开以添加图片':'拖拽图片到这里'}
+window.addEventListener('dragenter',e=>{e.preventDefault();if(e.dataTransfer.types.includes('Files')){enters++;drag(true)}});
+window.addEventListener('dragover',e=>{e.preventDefault();e.dataTransfer.dropEffect='copy'});
+window.addEventListener('dragleave',()=>{enters=Math.max(0,enters-1);if(!enters)drag(false)});
+window.addEventListener('drop',e=>{e.preventDefault();enters=0;drag(false);if(!document.querySelector('dialog[open]'))addFiles([...e.dataTransfer.files])});
+window.addEventListener('paste',e=>{if(document.querySelector('dialog[open]'))return;const files=[...e.clipboardData.files];if(files.length){e.preventDefault();addFiles(files)}});
+function addFiles(files){
+ let skipped=0;
+ for(const file of files){
+  if(!/^image\/(jpeg|png|webp)$/i.test(file.type)&&!(/\.(jpe?g|webp|png)$/i.test(file.name))){skipped++;continue}
+  const row=$('item').content.firstElementChild.cloneNode(true),t={file,row,state:'queued',result:null,dead:false};
+  for(const key of ['name','thumb','desc','save','preview','badge','remove'])t[key]=row.querySelector('.'+key);
+  t.name.textContent=t.name.title=file.name;t.desc.textContent=bytes(file.size);
+  t.remove.onclick=()=>{remove(t);sync()};t.thumb.onclick=t.preview.onclick=()=>openPreview(t);
+  t.save.onclick=()=>{if(t.result)save(t.result.blob,filename(t))};
+  items.push(t);$('rows').append(row);
+ }
+ if(skipped)notify(`已跳过 ${skipped} 个不支持的文件，请选择 JPG、PNG 或 WebP。`);
+ sync();run();
+}
+function remove(t){t.dead=true;t.result=null;t.row.remove();items.splice(items.indexOf(t),1)}
+$('clear').onclick=()=>{for(const t of [...items])remove(t);sync()};
+async function run(){
+ if(worker||!config||timer)return;worker=true;
+ try{while(config&&!timer){
+  const t=items.find(t=>t.state==='queued');if(!t)break;
+  const job=config;const check=()=>{if(job!==config||t.dead)throw cancelled};
+  updateRow(t,'processing','处理中…');sync();
+  try{
+   const r=await compress(t,job,check);check();if(!r.blob.size||r.blob.size>=job.limit)throw new Error('未达到目标，请提高大小上限。');
+   t.result=r;const savings=100*(1-r.blob.size/t.file.size),label=r.blob===t.file?'原图已达标':savings>=1?`已压缩 ${Math.floor(savings)}%`:'已达标';
+   updateRow(t,'ready',label,`${bytes(t.file.size)}  →  ${bytes(r.blob.size)}  ·  ${ext[r.fmt].toUpperCase()}  ·  ${r.w} × ${r.h}`);
+  }catch(e){if(e!==cancelled&&job===config&&!t.dead)updateRow(t,'failed','处理失败',e instanceof DOMException?'图片无法解码，请检查文件是否损坏。':e.message||'无法处理此文件。')}
+  sync();
+ }}finally{worker=false;sync()}
+}
+async function identify(file){
+ const a=new Uint8Array(await file.slice(0,64).arrayBuffer()),tag=(start,len)=>String.fromCharCode(...a.slice(start,start+len));
+ if(a[0]===255&&a[1]===216&&a[2]===255)return 'jpeg';
+ if(tag(0,4)==='RIFF'&&tag(8,4)==='WEBP'){
+  if(tag(12,4)==='VP8X'&&(a[20]&2))throw new Error('不支持动态 WebP，请选择静态图片。');return 'webp';
+ }
+ if(a[0]===137&&tag(1,3)==='PNG'){
+  let offset=8;
+  while(offset+8<=file.size){const v=new DataView(await file.slice(offset,offset+8).arrayBuffer()),type=v.getUint32(4);if(type===0x6163544c)throw new Error('不支持动态 PNG，请选择静态图片。');if(type===0x49444154||type===0x49454e44)break;offset+=12+v.getUint32(0)}
+  return 'png';
+ }
+ throw new Error('文件格式不正确，请使用 JPG、PNG 或 WebP。');
+}
+function thumb(t,img){
+ if(t.thumb.querySelector('img'))return;
+ const s=Math.min(1,144/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.naturalWidth*s));c.height=Math.max(1,Math.round(img.naturalHeight*s));
+ c.getContext('2d').drawImage(img,0,0,c.width,c.height);const small=new Image();small.alt='';small.src=c.toDataURL('image/png');t.thumb.replaceChildren(small);c.width=0;
+}
+function hasAlpha(ctx,w,h){
+ for(let y=0;y<h;y+=128){const a=ctx.getImageData(0,y,w,Math.min(128,h-y)).data;for(let i=3;i<a.length;i+=4)if(a[i]!==255)return true}return false;
+}
+async function compress(t,job,check){
+ const {file}=t,{limit,format,edge,mode}=job;const src=t.src||(t.src=await identify(file));check();
+ const img=new Image(),url=URL.createObjectURL(file),canvas=document.createElement('canvas');
+ try{
+  img.src=url;await img.decode();check();const W=img.naturalWidth,H=img.naturalHeight;if(!W||!H)throw new Error('无效的图片尺寸。');
+  t.width=W;t.height=H;thumb(t,img);
+  if(file.size<limit&&(!edge||Math.max(W,H)<=edge)&&(format==='auto'||format===src))return {blob:file,fmt:src,w:W,h:H};
+  let fmt=format==='auto'?(src==='jpeg'?'jpeg':'detect'):format;
+  let scale=Math.min(1,(edge||12500)/Math.max(W,H),Math.sqrt(32000000/(W*H)));
+  const ctx=canvas.getContext('2d',{willReadFrequently:fmt==='detect'});
+  const encode=async quality=>{
+   check();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/'+fmt,quality));check();
+   if(!blob||blob.type!=='image/'+fmt)throw new Error('当前浏览器不支持此格式，请更换格式或使用新版 Edge。');return blob;
+  };
+  for(let pass=0;pass<24;pass++){
+   check();const w=Math.max(1,Math.round(W*scale)),h=Math.max(1,Math.round(H*scale));canvas.width=w;canvas.height=h;
+   ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';if(fmt==='jpeg'){ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h)}
+   ctx.drawImage(img,0,0,w,h);
+   if(fmt==='detect')fmt=hasAlpha(ctx,w,h)?'webp':'jpeg';
+   if(fmt==='png'){
+    const blob=await encode();if(blob.size<limit)return{blob,fmt,w,h};scale*=Math.min(.92,Math.max(.18,Math.sqrt(limit/blob.size)*.96));
+   }else{
+    let lo=qualityFloor[mode],hi=.97;const high=await encode(hi);if(high.size<limit)return {blob:high,fmt,w,h};
+    let best=await encode(lo);
+    if(best.size>=limit){scale*=Math.min(.90,Math.max(.18,Math.sqrt(limit/best.size)*.95));continue}
+    for(let i=0;i<6;i++){const q=(lo+hi)/2,b=await encode(q);if(b.size<limit){best=b;lo=q}else hi=q}
+    return{blob:best,fmt,w,h};
+   }
+  }
+  throw new Error('未能压缩到目标大小，请调高上限。');
+ }finally{canvas.width=canvas.height=0;img.removeAttribute('src');URL.revokeObjectURL(url)}
+}
+function filename(t){const stem=t.file.name.replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|\x00-\x1f]/g,'_').trim().slice(0,130)||'图片';return stem+'_'+(t.result.blob===t.file?'原图':'已处理')+'.'+ext[t.result.fmt]}
+function save(blob,name){const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+function openPreview(t){if(!t.result)return;viewed=t;$('viewName').textContent=t.file.name;$('viewer').showModal();showPreview(false)}
+let previewURL;
+function showPreview(before){
+ const t=viewed,r=t.result,b=before?t.file:r.blob;if(previewURL)URL.revokeObjectURL(previewURL);
+ $('large').parentNode.classList.remove('zoom');$('large').src=previewURL=URL.createObjectURL(b);
+ $('before').setAttribute('aria-pressed',String(before));$('after').setAttribute('aria-pressed',String(!before));
+ $('details').textContent=`${ext[before?t.src:r.fmt].toUpperCase()}  ·  ${bytes(b.size)}  ·  ${before?t.width:r.w} × ${before?t.height:r.h}  ·  点击图片切换实际大小`;
+}
+$('before').onclick=()=>showPreview(true);$('after').onclick=()=>showPreview(false);$('large').onclick=()=>$('large').parentNode.classList.toggle('zoom');
+$('viewer').onclose=()=>{viewed=null;$('large').removeAttribute('src');URL.revokeObjectURL(previewURL);previewURL=null};
+// Store the already compressed images as UTF-8 ZIP entries without using a network service.
+const crcTable=Uint32Array.from({length:256},(_,i)=>{let c=i;for(let j=0;j<8;j++)c=(c>>>1)^((c&1)?0xedb88320:0);return c});
+async function crc32(blob){let c=0xffffffff;for(let offset=0;offset<blob.size;offset+=1048576){const a=new Uint8Array(await blob.slice(offset,offset+1048576).arrayBuffer());for(let j=0;j<a.length;j++)c=(c>>>8)^crcTable[(c^a[j])&255]}return(c^0xffffffff)>>>0}
+function header(n,fields){const a=new Uint8Array(n),d=new DataView(a.buffer);for(const [pos,value,len] of fields)if(len===4)d.setUint32(pos,value,true);else d.setUint16(pos,value,true);return a}
+async function zipFiles(list){
+ const files=[],index=[],seen=new Set(),encoder=new TextEncoder(),date=new Date(),dt=((date.getFullYear()-1980)<<9)|((date.getMonth()+1)<<5)|date.getDate(),tm=(date.getHours()<<11)|(date.getMinutes()<<5)|(date.getSeconds()>>1);
+ let offset=0,central=0;
+ for(const {name,blob} of list){
+  let unique=name,i=1;while(seen.has(unique.toLowerCase()))unique=name.replace(/(\.[^.]+)$/,` (${++i})$1`);seen.add(unique.toLowerCase());
+  const n=encoder.encode(unique),crc=await crc32(blob),common=[[4,20],[6,0x800],[10,tm],[12,dt],[14,crc,4],[18,blob.size,4],[22,blob.size,4],[26,n.length]];
+  files.push(header(30,[[0,0x04034b50,4],...common]),n,blob);
+  index.push(header(46,[[0,0x02014b50,4],[4,20],...common.map(([p,v,l])=>[p+2,v,l]),[42,offset,4]]),n);
+  offset+=30+n.length+blob.size;central+=46+n.length;
+ }
+ const end=header(22,[[0,0x06054b50,4],[8,list.length],[10,list.length],[12,central,4],[16,offset,4]]);
+ return new Blob([...files,...index,end],{type:'application/zip'});
+}
+$('zip').onclick=async()=>{
+ const list=items.filter(t=>t.result).map(t=>({name:filename(t),blob:t.result.blob}));if(!list.length||packing)return;
+ if(list.length>65535||list.reduce((s,t)=>s+t.blob.size,0)>1800000000){notify('文件过多或过大，请分批打包。');return}
+ packing=true;sync();try{save(await zipFiles(list),'轻压-图片合集.zip')}catch(e){notify('打包失败，请尝试分批处理或单张下载。')}finally{packing=false;sync()}
+};
+configure(true);sync();
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+# Keep local photos, exports and other files out of commits by default.
+/*
+!/.gitignore
+!/index.html
+!/README.md
